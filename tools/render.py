@@ -174,6 +174,164 @@ slides.append(page(f"""<h2>Devirde desteğe mi ihtiyacınız var?</h2>
 POSTS["03_netsis_devir"] = slides
 
 
+# ---- 4. PrimeService (7 Aralık) ----
+n = 5
+POSTS["04_primeservice"] = [
+    page(f"""<div class="kicker">OTO SERVİS</div>
+<h1>Randevudan faturaya <span class="accent">tek zincir.</span></h1>
+<p class="lead">PrimeService: Netsis ile tam entegre, araç merkezli servis yönetimi.</p>{foot(1, n)}"""),
+    page(f"""<h2>Servis süreci</h2>
+<div class="list">
+<div class="item"><div class="n">1</div><div><b>Servis kabul</b><span>Randevu, ön ekspertiz, hasar şeması ve fotoğraf</span></div></div>
+<div class="item"><div class="n">2</div><div><b>Atölye</b><span>Teknisyen ataması, zaman sayacı, kontrol listesi</span></div></div>
+<div class="item"><div class="n">3</div><div><b>Parça ve stok</b><span>Rezervasyon, kritik stok uyarısı, otomatik sipariş</span></div></div>
+<div class="item"><div class="n">4</div><div><b>Teslim ve fatura</b><span>Teslimde fatura kendiliğinden oluşur, tahsilat işlenir</span></div></div>
+</div>{foot(2, n)}"""),
+    page(f"""<h2>Sahada <span class="accent">fark yaratanlar</span></h2>
+<div class="grid">
+<div class="card"><div class="tag">KAMERA</div><b>Plaka ve ruhsat okuma</b><span>Telefonda, internet bağlantısı olmadan</span></div>
+<div class="card"><div class="tag">WHATSAPP</div><b>Müşteri onayı</b><span>Her kalem için onay ve kanalı kayıt altında</span></div>
+<div class="card"><div class="tag">NETSIS</div><b>Kesintisiz aktarım</b><span>Netsis kapalıyken bile iş durmaz</span></div>
+<div class="card"><div class="tag">LASTİK OTELİ</div><b>Mevsim hatırlatması</b><span>Raf doluluğu ve saklama ücreti takibi</span></div>
+</div>{foot(3, n)}"""),
+    page(f"""<h2>Kontrol sizde</h2>
+<div class="list">
+<div class="item"><div class="n">✓</div><div><b>Veriler kendi sunucunuzda</b><span>Bulut bağımlılığı yok</span></div></div>
+<div class="item"><div class="n">✓</div><div><b>İzin bazlı erişim</b><span>Herkes yalnızca kendi ekranlarını görür</span></div></div>
+<div class="item"><div class="n">✓</div><div><b>Şube bazlı raporlar</b><span>Tüm raporlar Excel ve PDF olarak</span></div></div>
+</div>{foot(4, n)}"""),
+    page(f"""<h2>Servisinizde görmek ister misiniz?</h2>
+<p class="lead">Demo için bize DM'den ya da e-postayla ulaşın.</p>
+<div class="contact"><div><span class="k">Ürün</span>primeservice.platobilisim.com.tr</div>
+<div><span class="k">E-posta</span>info@platobilisim.com.tr</div></div>{foot(5, n, swipe=False)}"""),
+]
+
+# ---- 5. Aralık bordrosu kontrol listesi (9 Aralık) ----
+POSTS["05_aralik_bordro"] = [
+    page(f"""<div class="kicker">ARALIK BORDROSU</div>
+<h1 style="font-size:76px;margin-top:32px">Yılı kapatmadan önce <span class="accent">4 kontrol.</span></h1>
+<div class="list" style="margin-top:40px;gap:18px">
+<div class="item" style="padding:24px 30px"><div class="n">1</div><div><b>İzin bakiyeleri</b><span>Kullanılmayan yıllık izinleri gözden geçirin</span></div></div>
+<div class="item" style="padding:24px 30px"><div class="n">2</div><div><b>Yıl sonu ödemeleri</b><span>İkramiye ve primleri aralık bordrosuna işleyin</span></div></div>
+<div class="item" style="padding:24px 30px"><div class="n">3</div><div><b>Bildirim tarihleri</b><span>SGK ve muhtasar beyan tarihlerini takvime alın</span></div></div>
+<div class="item" style="padding:24px 30px"><div class="n">4</div><div><b>Yeni dönem parametreleri</b><span>Asgari ücret, SGK tavanı, vergi dilimleri</span></div></div>
+</div>
+<div class="foot"><span>@plato_bilisim</span><span class="swipe">Libra İK · 15 gün ücretsiz deneme</span></div>"""),
+]
+
+# ---- 6. Eclipse sevkiyat (14 Aralık) ----
+n = 5
+POSTS["06_eclipse_sevkiyat"] = [
+    page(f"""<div class="kicker">DEPO VE SEVKİYAT</div>
+<h1>Doğru ürün, doğru araca, <span class="accent">tek seferde.</span></h1>
+<p class="lead">Eclipse Mobile ile toplama ve yüklemede hata payını azaltın.</p>{foot(1, n)}"""),
+    page(f"""<h2>Toplama</h2>
+<div class="list">
+<div class="item"><div class="n">1</div><div><b>Palet ile hızlı toplama</b><span>Mal toplama listesi el terminalinde</span></div></div>
+<div class="item"><div class="n">2</div><div><b>Barkod ve QR ile doğrulama</b><span>Kamera ya da donanım okuyucu ile</span></div></div>
+<div class="item"><div class="n">3</div><div><b>Çift kontrol</b><span>Toplayan ve doğrulayan farklı kişiler olabilir</span></div></div>
+</div>{foot(2, n)}"""),
+    page(f"""<h2>Yükleme <span class="accent">optimizasyonu</span></h2>
+<div class="list">
+<div class="item"><div class="n">1</div><div><b>Araç yerleşim planı</b><span>Yük araca nasıl dizilecek, önceden belli</span></div></div>
+<div class="item"><div class="n">2</div><div><b>3B görünüm</b><span>Yerleşimi yüklemeden önce görün</span></div></div>
+<div class="item"><div class="n">3</div><div><b>Yükleme talimatı</b><span>Daha az boş alan, daha az sefer</span></div></div>
+</div>{foot(3, n)}"""),
+    page(f"""<h2>Ofis ve saha <span class="accent">aynı sunucuda</span></h2>
+<div class="grid">
+<div class="card"><div class="tag">SAHA</div><b>El terminali</b><span>Android 8 ve üzeri</span></div>
+<div class="card"><div class="tag">OFİS</div><b>Web panel</b><span>Kurulum gerektirmez</span></div>
+<div class="card"><div class="tag">NETSIS</div><b>Doğrudan kayıt</b><span>İrsaliye, fatura ve ambar fişi</span></div>
+<div class="card"><div class="tag">ETİKET</div><b>Tasarımcı</b><span>Sürükle-bırak, barkod ve QR</span></div>
+</div>{foot(4, n)}"""),
+    page(f"""<h2>Deponuzda görmek ister misiniz?</h2>
+<p class="lead">Netsis kullanıyorsanız demo için bize DM'den ya da e-postayla ulaşın.</p>
+<div class="contact"><div><span class="k">Ürün</span>eclipse.platobilisim.com.tr</div>
+<div><span class="k">E-posta</span>info@platobilisim.com.tr</div></div>{foot(5, n, swipe=False)}"""),
+]
+
+# ---- 7. Netsis e-ticaret entegrasyonu (16 Aralık) ----
+POSTS["07_netsis_eticaret"] = [
+    page(f"""<div class="kicker">NETSIS İPUCU</div>
+<h1>Netsis'i <span class="accent">e-ticaret sitenize</span> bağlayın.</h1>
+<div class="steps">
+<div class="step"><div class="n">01</div><b>Sipariş</b><span>Siteden gelen sipariş Netsis'e düşer</span></div>
+<div class="step"><div class="n">02</div><b>Stok</b><span>Netsis stoğu sitede güncel kalır</span></div>
+<div class="step"><div class="n">03</div><b>Cari</b><span>Müşteri ve tahsilat kayıtları eşlenir</span></div>
+</div>
+<div class="badge">NetOpenX REST entegrasyonu</div>
+<div class="foot"><span>@plato_bilisim</span><span>platobilisim.com.tr</span></div>"""),
+]
+
+# ---- 8. Logonsys Atlas (23 Aralık) ----
+n = 4
+POSTS["08_logonsys_atlas"] = [
+    page(f"""<div class="kicker">İŞ PLATFORMU</div>
+<h1>22 çözüm, <span class="accent">tek kayıt.</span></h1>
+<p class="lead">Logonsys Atlas: CRM, finans, saha ve belge süreçleri tek bulut platformunda.</p>{foot(1, n)}"""),
+    page(f"""<h2>5 alan, 22 çözüm</h2>
+<div class="list" style="gap:20px">
+<div class="item"><div class="n">5</div><div><b>Müşteri ve Gelir</b><span>CRM, Satış Stüdyo, Katalog Stüdyo</span></div></div>
+<div class="item"><div class="n">7</div><div><b>Finans ve Maliyet</b><span>Ödeme talepleri, bütçe, mutabakat, gümrük</span></div></div>
+<div class="item"><div class="n">4</div><div><b>Operasyon ve Saha</b><span>5S denetimi, filo, kaynak rezervasyonu</span></div></div>
+<div class="item"><div class="n">3</div><div><b>Bilgi ve Belge</b><span>Raporlama, ürün ana verisi, belgeler</span></div></div>
+<div class="item"><div class="n">3</div><div><b>Kurumsal ve Kültür</b><span>Çözüm masası, duyurular, etkinlikler</span></div></div>
+</div>{foot(2, n)}"""),
+    page(f"""<h2>Netsis ile <span class="accent">iki yönlü</span></h2>
+<div class="list">
+<div class="item"><div class="n">✓</div><div><b>Senkron kayıtlar</b><span>Cari, stok, fatura ve e-belge (Kurumsal ve Enterprise paketlerde)</span></div></div>
+<div class="item"><div class="n">✓</div><div><b>Uçtan uca kurulum</b><span>Süreç analizi, onay zincirleri, eğitim: Plato'dan</span></div></div>
+<div class="item"><div class="n">✓</div><div><b>Birlikte geliştirme</b><span>İhtiyaçlarınız ürün yol haritasına girer</span></div></div>
+</div>{foot(3, n)}"""),
+    page(f"""<h2>Tüm operasyonunuz tek sistemde.</h2>
+<p class="lead">Atlas'ı işletmenizde görmek için bize ulaşın.</p>
+<div class="contact"><div><span class="k">Ürün</span>logonsys.com</div>
+<div><span class="k">E-posta</span>info@platobilisim.com.tr</div></div>{foot(4, n, swipe=False)}"""),
+]
+
+# ---- 9. Yönetim raporları (25 Aralık) ----
+POSTS["09_raporlar"] = [
+    page(f"""<div class="kicker">YÖNETİM RAPORLARI</div>
+<h1>Raporları <span class="accent">Excel'e boğmadan</span> yönetin.</h1>
+<div class="steps">
+<div class="step"><div class="n">01</div><b>Topla</b><span>ERP verisi tek kaynakta</span></div>
+<div class="step"><div class="n">02</div><b>Analiz et</b><span>Logo Mind ile iş zekâsı panoları</span></div>
+<div class="step"><div class="n">03</div><b>Planla</b><span>Senaryolu bütçe simülasyonları</span></div>
+</div>
+<div class="badge">İş zekâsı ve bütçe projeleri</div>
+<div class="foot"><span>@plato_bilisim</span><span>platobilisim.com.tr</span></div>"""),
+]
+
+# ---- 10. Proje süreci (28 Aralık) ----
+steps4 = [
+    ("Keşif ve analiz", "Kodlamadan önce süreçlerinizi dinliyor, ihtiyacı netleştiriyoruz."),
+    ("Tasarım ve prototip", "Ekranları birlikte görüp üzerinde anlaşıyoruz."),
+    ("Geliştirme ve test", "Çevik döngülerle, düzenli ara teslimlerle ilerliyoruz."),
+    ("Yayın ve destek", "Canlıya alıyor, izleme ve bakımla yanınızda kalıyoruz."),
+]
+n = 6
+s = [page(f"""<div class="kicker">NASIL ÇALIŞIYORUZ</div>
+<h1>Bir yazılım projesi <span class="accent">4 adımda</span> ilerler.</h1>
+<p class="lead">Fikirden canlı sisteme kadar sürecimiz.</p>{foot(1, n)}""")]
+for i, (t, b) in enumerate(steps4, start=1):
+    s.append(page(f"""<div class="tipnum">{i}</div>
+<div class="tiptitle">{t}</div><p class="tipbody">{b}</p>{foot(i + 1, n)}""", cls="light"))
+s.append(page(f"""<h2>Projenizi konuşalım.</h2>
+<p class="lead">İhtiyacınızı anlatın, 48 saat içinde ücretsiz teklif sunalım.</p>
+<div class="contact"><div><span class="k">Web</span>platobilisim.com.tr</div>
+<div><span class="k">E-posta</span>info@platobilisim.com.tr</div></div>{foot(6, n, swipe=False)}"""))
+POSTS["10_proje_sureci"] = s
+
+# ---- 11. Yeni yıl (30 Aralık) ----
+POSTS["11_yeni_yil"] = [
+    page(f"""<div class="kicker">İYİ YILLAR</div>
+<div class="big" style="margin-top:50px">2027</div>
+<h1 style="margin-top:30px">yılına <span class="accent">birlikte.</span></h1>
+<p class="lead">Bu yıl bize güvenen tüm müşterilerimize ve iş ortaklarımıza teşekkür ederiz.</p>
+<div class="foot"><span>@plato_bilisim</span><span>Plato Bilişim ekibi</span></div>"""),
+]
+
+
 def main(only=None):
     with sync_playwright() as p:
         browser = p.chromium.launch()
