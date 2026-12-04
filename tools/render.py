@@ -331,6 +331,27 @@ POSTS["11_yeni_yil"] = [
 <div class="foot"><span>@plato_bilisim</span><span>Plato Bilişim ekibi</span></div>"""),
 ]
 
+# ---- 12. Değerlerimiz (11 Aralık, "2003'ten bugüne" yerine alternatif) ----
+values = [
+    ("Kodlamadan önce sağlam analiz", "Önce süreçlerinizi dinliyor, ihtiyacı netleştiriyoruz. Doğru soru, doğru yazılımın yarısıdır."),
+    ("Temiz sistem mimarisi", "Bugün çalışan değil, işiniz büyüdükçe de ayakta kalan yapılar kuruyoruz."),
+    ("Veri bütünlüğü", "Sahadan, depodan ve atölyeden gelen veri tek kaynakta, tutarlı kalmalı."),
+    ("Hız", "Sistem işinizin temposuna uymalı; ekip yazılımı beklememeli."),
+    ("Sürdürülebilirlik", "Canlıya aldıktan sonra da izleme, bakım ve destekle yanınızdayız."),
+]
+n = 7
+v = [page(f"""<div class="kicker">DEĞERLERİMİZ</div>
+<h1>Deneyimle <span class="accent">çözümler sunuyoruz.</span></h1>
+<p class="lead">2003'ten beri İzmir'den, her projede bağlı kaldığımız 5 ilke.</p>{foot(1, n)}""")]
+for i, (t, b) in enumerate(values, start=1):
+    v.append(page(f"""<div class="tipnum">{i}</div>
+<div class="tiptitle">{t}</div><p class="tipbody">{b}</p>{foot(i + 1, n)}""", cls="light"))
+v.append(page(f"""<h2>Bu ilkelerle çalışmak ister misiniz?</h2>
+<p class="lead">Projenizi anlatın, 48 saat içinde ücretsiz teklif sunalım.</p>
+<div class="contact"><div><span class="k">Web</span>platobilisim.com.tr</div>
+<div><span class="k">E-posta</span>info@platobilisim.com.tr</div></div>{foot(7, n, swipe=False)}"""))
+POSTS["12_degerler"] = v
+
 
 def main(only=None):
     with sync_playwright() as p:
