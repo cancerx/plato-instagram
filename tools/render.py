@@ -352,6 +352,36 @@ v.append(page(f"""<h2>Bu ilkelerle çalışmak ister misiniz?</h2>
 <div><span class="k">E-posta</span>info@platobilisim.com.tr</div></div>{foot(7, n, swipe=False)}"""))
 POSTS["12_degerler"] = v
 
+# ---- 13. Portföyümüzden (18 Aralık, referans önce/sonra yerine alternatif) ----
+n = 5
+POSTS["13_portfoy"] = [
+    page(f"""<div class="kicker">PORTFÖYÜMÜZDEN</div>
+<h1>Netsis'ten sahaya, <span class="accent">hayata geçirdiğimiz projeler.</span></h1>
+<p class="lead">20+ yılda tamamladığımız proje türlerinden örnekler.</p>{foot(1, n)}"""),
+    page(f"""<h2>ERP ve <span class="accent">süreç</span></h2>
+<div class="list">
+<div class="item"><div class="n">1</div><div><b>Netsis ERP uyarlama</b><span>Kurulum, özelleştirme ve kullanıcı eğitimi</span></div></div>
+<div class="item"><div class="n">2</div><div><b>ERP ve süreç otomasyonu</b><span>Üretim ve stok süreçlerine özel yazılım</span></div></div>
+<div class="item"><div class="n">3</div><div><b>Saha operasyon uygulaması</b><span>Görev ve konum takibi için mobil uygulama</span></div></div>
+</div>{foot(2, n)}"""),
+    page(f"""<h2><span class="accent">Entegrasyonlar</span></h2>
+<div class="list">
+<div class="item"><div class="n">1</div><div><b>NetOpenX REST</b><span>Netsis'i üçüncü parti servislere bağlama</span></div></div>
+<div class="item"><div class="n">2</div><div><b>NeTahsilat</b><span>POS tahsilatlarının aktarımı</span></div></div>
+<div class="item"><div class="n">3</div><div><b>Trex DCAS</b><span>Mevcut sistemlerin birbirine bağlanması</span></div></div>
+</div>{foot(3, n)}"""),
+    page(f"""<h2>İK, iş zekâsı ve <span class="accent">planlama</span></h2>
+<div class="list">
+<div class="item"><div class="n">1</div><div><b>Logo J-HR uyarlama</b><span>İnsan kaynakları süreçleri</span></div></div>
+<div class="item"><div class="n">2</div><div><b>Logo Mind uyarlama</b><span>İş zekâsı ve yönetim panoları</span></div></div>
+<div class="item"><div class="n">3</div><div><b>Bütçe simülasyonları</b><span>Senaryolu bütçe ve planlama</span></div></div>
+</div>{foot(4, n)}"""),
+    page(f"""<h2>Sıradaki proje sizinki olsun.</h2>
+<p class="lead">İhtiyacınızı anlatın, 48 saat içinde ücretsiz teklif sunalım.</p>
+<div class="contact"><div><span class="k">Web</span>platobilisim.com.tr</div>
+<div><span class="k">E-posta</span>info@platobilisim.com.tr</div></div>{foot(5, n, swipe=False)}"""),
+]
+
 
 def main(only=None):
     with sync_playwright() as p:
