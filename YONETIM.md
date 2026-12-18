@@ -8,7 +8,12 @@ Bu depo, Plato Bilişim Instagram hesabının görsellerini ve yönetim kurallar
   - Claude Docs: proje `c0aa3a57-baab-4bbe-bb52-3e1b8d584718`, workbook node `33dec154-2f6e`, engine `workbook`
   - Her ay bir sekme (`Aralık 2026`, `Ocak 2027` …). Sütunlar: A Tarih · B Saat · C Format · D Sütun · E Konu · F Durum · G Gönderi metni · H Görsel · I Görsel adresleri · J Instagram bağlantısı
   - Durum: Taslak → Bilgi bekleniyor → Onay bekliyor → Onaylandı → Paylaşıldı. `Beklet` = kesinlikle paylaşma.
-- **Şirket profili (Doc):** https://claude.ai/artifact/Wr5GXiNTF24sj9wd9F8mpR — ürün ve hizmet bilgisi yalnızca buradan ve platobilisim.com.tr'den alınır.
+  - Format (C): Görsel · Karusel (N) · Reels. I sütununda her satıra bir adres; Reels'te ilk satır video (.mp4), ikinci satır kapak (.jpg).
+  - Bir görev G veya I'yi yazdıysa durum her zaman `Onay bekliyor` olur (önceden `Onaylandı` olsa bile). `Onaylandı`yı yalnızca kullanıcı verir.
+  - B sütunundaki saat bilgi amaçlıdır; paylaşım günlük görevin çalıştığı saatte yapılır.
+- **Şirket profili (Doc):** https://claude.ai/artifact/Wr5GXiNTF24sj9wd9F8mpR
+- **İzinli bilgi kaynakları:** şirket profili; platobilisim.com.tr'nin Türkçe sayfaları (`/tr/...`; ana adres İngilizce sürüme yönlenir); ürün siteleri libraik.com.tr, eclipse.platobilisim.com.tr, primeservice.platobilisim.com.tr, logonsys.com. Mevzuat rakamları ve tarihleri ayrıca resmî kaynaktan doğrulanır.
+- **Ürünler:** Eclipse Mobile, PrimeService, Libra İK, Libra ERP, Logonsys Atlas, Ice Entegratör (+ Sanal POS). Her biri ayda en az bir gönderide yer alır.
 - **Instagram:** Windsor.ai for Social Media bağlayıcısı, connector `instagram`, hesap `17841429488347793` (@plato_bilisim).
 - **Görsel adresi kalıbı:** `https://raw.githubusercontent.com/cancerx/plato-instagram/main/<YYYY-MM>/<NN>_<konu>_<sıra>.jpg`
 
@@ -16,7 +21,14 @@ Bu depo, Plato Bilişim Instagram hesabının görsellerini ve yönetim kurallar
 
 - `tools/render.py` HTML şablonlarından 1080×1350 JPEG üretir (`pip install playwright` + `python -m playwright install chromium` gerekirse). Yeni gönderiler `POSTS` sözlüğüne eklenir, mevcut stil korunur.
 - Renkler: lacivert `#0B1F33`, ikinci lacivert `#12304D`, nane `#3DD9B3` (açık zeminde `#1A9E7F`), krem `#F4F1EA`. Yazı tipi Inter / Inter Display.
-- Logo henüz yok; "● plato bilişim" yazısı kullanılır. Logo gelince `BRAND` değişir.
+- Logo henüz depoda yok; "● plato bilişim" yazısı kullanılır. Site yeni kimliğe geçti (logo: lacivert şeritli daire + turuncu top; platin gri, lacivert, çelik grisi, turuncu vurgu; mermer/çelik 3B görseller). Logo dosyası (`assets/logo.svg`), yazı tipi ve kesin renk kodları kullanıcıdan bekleniyor; gelince renkler, yazı tipi ve `BRAND` buna göre değişir.
+
+## Reels
+
+- Malzeme: `assets/ekranlar/<ürün>/` altındaki ekran görüntüleri veya ekran kayıtları (örnek veriyle; gerçek müşteri adı veya kişisel veri içermez). Malzeme yoksa Reels hazırlanmaz.
+- 1080×1920 (9:16), 15–30 sn, 4–6 sahne, H.264 MP4, 50 MB altı. Her sahnede ilgili alana yavaş yakınlaşma ve üstte kısa başlık; mesaj sessiz izlenince de anlaşılır. Ayrıca 1080×1920 kapak JPEG'i.
+- Videodan en az 4 kare çıkarılıp bakılmadan yüklenmez.
+- Haftada en fazla bir Reels (Cuma). Paylaşım: Windsor `instagram_create_video_post` (video_url, caption, cover_url).
 - Üretilen her görsele bakılmadan (Read ile) yüklenmez. Metin taşması, boş alan, düşük kontrast kontrol edilir.
 
 ## Yayın kuralları
@@ -31,6 +43,6 @@ Bu depo, Plato Bilişim Instagram hesabının görsellerini ve yönetim kurallar
 - Teşekkür, tebrik, basit soru → kısa, samimi yanıt.
 - Fiyat, demo, teklif, teknik destek talebi → kısa yanıt + "info@platobilisim.com.tr veya +90 543 335 94 73" yönlendirmesi; kullanıcıya **potansiyel müşteri** olarak bildirilir.
 - Şikâyet, olumsuz yorum, hukuki/kişisel konu → yanıt verme, kullanıcıya bildir.
-- Açık spam / bot → `hide_comment` (geri alınabilir). `delete_comment` ve `delete_media` kullanılmaz.
+- Spam / bot şüphesi → gizleme, silme; kullanıcıya bildir. `hide_comment`, `delete_comment` ve `delete_media` kullanılmaz.
 - Fiyat, indirim, süre, garanti gibi taahhüt verilmez; sitede yazmayan bilgi uydurulmaz.
 - DM'lere Instagram 24 saat kuralı nedeniyle aynı gün yanıt verilir.
