@@ -22,7 +22,7 @@ Bu depo, Plato Bilişim Instagram hesabının görsellerini ve yönetim kurallar
 - `tools/render.py` HTML şablonlarından 1080×1350 JPEG üretir (`pip install playwright` + `python -m playwright install chromium` gerekirse). Yeni gönderiler `POSTS` sözlüğüne eklenir, mevcut stil korunur.
 - Marka kimliği (platobilisim.com.tr'nin kodundan, 19 Aralık 2026): lacivert `#0B1A36`, koyu lacivert `#060F22`, çelik grisi `#34425B`, platin gri `#F2F4F7` (zemin), açık gri `#D3D9E1`, turuncu vurgu `#F28500` (koyu `#B85F00`). Yazı tipi **Ysabeau** (Google Fonts, ince ve zarif başlıklar).
 - Logo: `assets/logo.svg` (lacivert, açık zemin), `assets/logo-beyaz.svg` (koyu zemin), `assets/simge.svg` (yalnız simge), `assets/simge-180.png`.
-- `tools/render.py` henüz eski stilde (lacivert `#0B1F33` + nane `#3DD9B3`, Inter, "● plato bilişim" yazısı). Yukarıdaki kimliğe geçirilene kadar mevcut şablonlar kullanılır; geçişte `NAVY`, `MINT`, `CREAM`, `MUTED` ve `BRAND` değişir.
+- `tools/render.py` bu kimlikle çalışır (19 Aralık 2026'dan itibaren): logo `assets/logo.svg`'den, yazı tipi `tools/fonts/Ysabeau-wght.ttf`'den gömülür. Koyu slayt lacivert, açık slayt platin gri; vurgu turuncu (açık zeminde yazı için `#B85F00`). Ürün görseli eklemek için `<div class="shot"><img src="{asset('site/eclipse/app-depo.webp')}"></div>`. Paylaşılmamış Aralık gönderileri (08–13) bu stille yeniden üretildi; daha önce paylaşılanlar eski stilde kalır.
 - Site görselleri: `assets/site/<site>/` (plato, eclipse, primeservice, libraerp, libraik). Ürün gönderilerinde bu görseller ve ekran görüntüleri kullanılabilir. Dosya adları sitedeki adlardır; `-1200`, `-900`, `-dar` vb. aynı görselin küçük sürümleridir. `hero-NN`, `swing-NN`, `terazi-aN` animasyon kareleridir.
 
 ## Reels

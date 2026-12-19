@@ -6,82 +6,127 @@ from playwright.sync_api import sync_playwright
 OUT = Path(__file__).parent.parent / "out"
 OUT.mkdir(exist_ok=True)
 
-NAVY = "#0B1F33"
-NAVY2 = "#12304D"
-MINT = "#3DD9B3"
-CREAM = "#F4F1EA"
-MUTED = "#9FB3C8"
+import base64
+
+ROOT = Path(__file__).parent.parent
+ASSETS = ROOT / "assets"
+
+# Marka kimliği (platobilisim.com.tr, Aralık 2026)
+NAVY = "#0B1A36"      # ana lacivert
+NAVY2 = "#13264A"     # kart zemini (koyu slaytta)
+DEEP = "#060F22"      # en koyu lacivert
+STEEL = "#34425B"     # çelik grisi
+PLATIN = "#F2F4F7"    # platin gri zemin
+LINE = "#D3D9E1"      # açık gri çizgi
+ORANGE = "#F28500"    # vurgu (şekil ve koyu zeminde yazı)
+ORANGE_D = "#B85F00"  # açık zeminde vurgu yazısı
+MUTED = "#AEB8C8"     # koyu zeminde ikincil yazı
+MUTED_L = "#59667C"   # açık zeminde ikincil yazı
+# Geriye dönük adlar (eski şablon kodu için)
+MINT, CREAM = ORANGE, PLATIN
+
+
+def data_uri(path):
+    path = Path(path)
+    mime = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+            ".svg": "image/svg+xml", ".ttf": "font/ttf"}[path.suffix.lower()]
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def asset(rel):
+    """assets/ altındaki bir görseli gömülü adres olarak döndürür, ör. asset('site/eclipse/app-depo.webp')."""
+    return data_uri(ASSETS / rel)
+
+
+FONT = data_uri(Path(__file__).parent / "fonts" / "Ysabeau-wght.ttf")
+LOGO_SVG = (ASSETS / "logo.svg").read_text().replace('fill="#0b1a36"', 'fill="currentColor"')
 
 BASE_CSS = f"""
+@font-face {{ font-family: 'Ysabeau'; src: url({FONT}) format('truetype'); font-weight: 1 1000; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-body {{ width: 1080px; height: 1350px; font-family: 'Inter', sans-serif; overflow: hidden; }}
-.slide {{ position: relative; width: 1080px; height: 1350px; padding: 96px 96px 0; color: {CREAM};
+body {{ width: 1080px; height: 1350px; font-family: 'Ysabeau', 'Segoe UI', sans-serif; overflow: hidden;
+  font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }}
+.slide {{ position: relative; width: 1080px; height: 1350px; padding: 92px 96px 0; color: {PLATIN};
   background: {NAVY};
   background-image:
-    radial-gradient(circle at 85% 10%, rgba(61,217,179,.14), transparent 45%),
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: auto, 54px 54px, 54px 54px; }}
-.slide.light {{ background: {CREAM}; color: {NAVY};
-  background-image: linear-gradient(rgba(11,31,51,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11,31,51,.05) 1px, transparent 1px);
-  background-size: 54px 54px, 54px 54px; }}
-.brand {{ display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 34px; letter-spacing: -0.5px; }}
-.brand .dot {{ width: 22px; height: 22px; border-radius: 50%; background: {MINT}; }}
-.brand small {{ font-weight: 500; opacity: .7; font-size: 26px; }}
-.kicker {{ display: inline-block; margin-top: 120px; font-size: 26px; font-weight: 700; letter-spacing: 4px;
-  color: {NAVY}; background: {MINT}; padding: 12px 22px; border-radius: 6px; }}
-h1 {{ font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 800; font-size: 92px; line-height: 1.04;
-  letter-spacing: -2.5px; margin-top: 44px; }}
-h2 {{ font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 800; font-size: 72px; line-height: 1.08;
-  letter-spacing: -1.8px; margin-top: 110px; }}
-.accent {{ color: {MINT}; }}
-.light .accent {{ color: #138A70; }}
-.lead {{ font-size: 36px; line-height: 1.4; margin-top: 40px; color: {MUTED}; max-width: 860px; }}
-.light .lead {{ color: #4A5D72; }}
+    radial-gradient(ellipse 70% 55% at 88% 6%, rgba(242,133,0,.16), transparent 60%),
+    radial-gradient(ellipse 90% 70% at 0% 100%, rgba(52,66,91,.55), transparent 65%),
+    linear-gradient(180deg, {NAVY} 0%, {DEEP} 100%); }}
+.slide.light {{ background: {PLATIN}; color: {NAVY};
+  background-image:
+    radial-gradient(ellipse 70% 55% at 92% 0%, rgba(242,133,0,.10), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, {PLATIN} 55%, #E8ECF2 100%); }}
+.brand {{ display: flex; align-items: center; gap: 22px; color: {PLATIN}; }}
+.light .brand {{ color: {NAVY}; }}
+.brand svg {{ height: 58px; width: auto; display: block; }}
+.brand small {{ font-size: 21px; font-weight: 600; letter-spacing: 5px; opacity: .65; padding-top: 6px;
+  border-left: 1px solid currentColor; padding-left: 22px; line-height: 1.2; }}
+.kicker {{ display: inline-flex; align-items: center; gap: 16px; margin-top: 120px; font-size: 26px; font-weight: 700;
+  letter-spacing: 5px; color: {ORANGE}; }}
+.kicker::before {{ content: ""; width: 46px; height: 3px; background: {ORANGE}; border-radius: 2px; }}
+.light .kicker {{ color: {ORANGE_D}; }}
+h1 {{ font-weight: 600; font-size: 96px; line-height: 1.02; letter-spacing: -1.5px; margin-top: 40px; }}
+h2 {{ font-weight: 600; font-size: 76px; line-height: 1.05; letter-spacing: -1px; margin-top: 110px; }}
+.accent {{ color: {ORANGE}; }}
+.light .accent {{ color: {ORANGE_D}; }}
+.lead {{ font-size: 38px; font-weight: 400; line-height: 1.38; margin-top: 40px; color: {MUTED}; max-width: 860px; }}
+.light .lead {{ color: {MUTED_L}; }}
 .content {{ position: absolute; left: 96px; right: 96px; top: 170px; bottom: 170px; display: flex;
   flex-direction: column; justify-content: center; }}
 .content > :first-child {{ margin-top: 0 !important; }}
 .kicker, .badge {{ align-self: flex-start; }}
-.light .tipnum {{ color: #1A9E7F; }}
-.light .swipe {{ color: #1A9E7F; }}
-.foot {{ position: absolute; left: 96px; right: 96px; bottom: 72px; display: flex; justify-content: space-between;
-  align-items: center; font-size: 26px; font-weight: 600; opacity: .8; }}
-.swipe {{ color: {MINT}; font-weight: 700; }}
-.list {{ margin-top: 56px; display: flex; flex-direction: column; gap: 26px; }}
-.item {{ display: flex; gap: 28px; align-items: flex-start; padding: 30px 34px; border-radius: 18px;
-  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); }}
-.light .item {{ background: #fff; border: 1px solid rgba(11,31,51,.10); }}
-.item .n {{ flex: 0 0 64px; height: 64px; border-radius: 14px; background: {MINT}; color: {NAVY};
+.foot {{ position: absolute; left: 96px; right: 96px; bottom: 70px; display: flex; justify-content: space-between;
+  align-items: center; font-size: 27px; font-weight: 600; letter-spacing: .5px; padding-top: 26px;
+  border-top: 1px solid rgba(242,244,247,.16); color: {MUTED}; }}
+.light .foot {{ border-top-color: {LINE}; color: {MUTED_L}; }}
+.swipe {{ color: {ORANGE}; font-weight: 700; }}
+.light .swipe {{ color: {ORANGE_D}; }}
+.list {{ margin-top: 56px; display: flex; flex-direction: column; gap: 22px; }}
+.item {{ display: flex; gap: 30px; align-items: flex-start; padding: 30px 34px; border-radius: 22px;
+  background: rgba(242,244,247,.06); border: 1px solid rgba(242,244,247,.12); }}
+.light .item {{ background: #fff; border: 1px solid {LINE}; box-shadow: 0 10px 30px rgba(11,26,54,.06); }}
+.item .n {{ flex: 0 0 64px; height: 64px; border-radius: 50%; background: {ORANGE}; color: {DEEP};
   font-weight: 800; font-size: 32px; display: flex; align-items: center; justify-content: center; }}
-.item b {{ display: block; font-size: 38px; font-weight: 700; letter-spacing: -0.5px; }}
-.item span {{ display: block; font-size: 29px; line-height: 1.35; margin-top: 8px; color: {MUTED}; }}
-.light .item span {{ color: #4A5D72; }}
-.grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 60px; }}
-.card {{ padding: 40px 36px; border-radius: 20px; background: {NAVY2}; border: 1px solid rgba(255,255,255,.1); min-height: 300px; }}
-.card .tag {{ font-size: 22px; font-weight: 700; letter-spacing: 3px; color: {MINT}; }}
-.card b {{ display: block; font-size: 44px; font-weight: 800; margin-top: 18px; letter-spacing: -1px; }}
-.card span {{ display: block; font-size: 28px; line-height: 1.35; margin-top: 14px; color: {MUTED}; }}
-.big {{ font-family: 'Inter Display', 'Inter', sans-serif; font-size: 300px; font-weight: 800; line-height: .9;
-  letter-spacing: -10px; color: {MINT}; margin-top: 120px; }}
-.tipnum {{ font-family: 'Inter Display', 'Inter', sans-serif; font-size: 360px; font-weight: 800; line-height: .85;
-  color: {MINT}; letter-spacing: -12px; margin-top: 110px; }}
-.tiptitle {{ font-family: 'Inter Display', 'Inter', sans-serif; font-size: 80px; font-weight: 800; line-height: 1.05;
-  letter-spacing: -2px; margin-top: 50px; }}
-.tipbody {{ font-size: 38px; line-height: 1.4; margin-top: 36px; color: {MUTED}; max-width: 860px; }}
-.light .tipbody {{ color: #4A5D72; }}
-.contact {{ margin-top: 60px; font-size: 36px; line-height: 1.7; font-weight: 600; }}
-.contact .k {{ color: {MUTED}; font-weight: 500; display: inline-block; width: 150px; }}
+.item b {{ display: block; font-size: 40px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.15; }}
+.item span {{ display: block; font-size: 30px; line-height: 1.35; margin-top: 8px; color: {MUTED}; }}
+.light .item span {{ color: {MUTED_L}; }}
+.grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 60px; }}
+.card {{ padding: 40px 36px; border-radius: 24px; background: {NAVY2}; border: 1px solid rgba(242,244,247,.12); min-height: 300px;
+  border-top: 4px solid {ORANGE}; }}
+.light .card {{ background: #fff; border-color: {LINE}; border-top-color: {ORANGE}; }}
+.card .tag {{ font-size: 22px; font-weight: 700; letter-spacing: 4px; color: {ORANGE}; }}
+.light .card .tag {{ color: {ORANGE_D}; }}
+.card b {{ display: block; font-size: 46px; font-weight: 700; margin-top: 18px; letter-spacing: -0.5px; line-height: 1.08; }}
+.card span {{ display: block; font-size: 29px; line-height: 1.35; margin-top: 14px; color: {MUTED}; }}
+.light .card span {{ color: {MUTED_L}; }}
+.big {{ font-size: 320px; font-weight: 300; line-height: .85; letter-spacing: -8px; color: {ORANGE}; margin-top: 120px; }}
+.tipnum {{ font-size: 380px; font-weight: 200; line-height: 1; color: {ORANGE}; letter-spacing: -10px; margin-top: 110px; }}
+.light .tipnum {{ color: {ORANGE}; }}
+.tiptitle {{ font-size: 84px; font-weight: 600; line-height: 1.04; letter-spacing: -1px; margin-top: 30px; }}
+.tipbody {{ font-size: 40px; line-height: 1.38; margin-top: 36px; color: {MUTED}; max-width: 860px; }}
+.light .tipbody {{ color: {MUTED_L}; }}
+.contact {{ margin-top: 60px; font-size: 38px; line-height: 1.7; font-weight: 600; }}
+.contact .k {{ color: {MUTED}; font-weight: 400; display: inline-block; width: 160px; }}
+.light .contact .k {{ color: {MUTED_L}; }}
 .steps {{ display: flex; gap: 22px; margin-top: 70px; }}
-.step {{ flex: 1; padding: 36px 30px; border-radius: 20px; background: {NAVY2}; border: 1px solid rgba(255,255,255,.1); }}
-.step .n {{ font-size: 64px; font-weight: 800; color: {MINT}; }}
-.step b {{ display: block; font-size: 36px; margin-top: 14px; letter-spacing: -0.5px; }}
-.step span {{ display: block; font-size: 26px; color: {MUTED}; margin-top: 10px; line-height: 1.35; }}
-.badge {{ display: inline-flex; gap: 14px; align-items: center; margin-top: 60px; font-size: 30px; font-weight: 600;
-  padding: 18px 28px; border-radius: 999px; border: 2px solid {MINT}; color: {MINT}; }}
+.step {{ flex: 1; padding: 36px 30px; border-radius: 24px; background: {NAVY2}; border: 1px solid rgba(242,244,247,.12); }}
+.light .step {{ background: #fff; border-color: {LINE}; }}
+.step .n {{ font-size: 66px; font-weight: 300; color: {ORANGE}; }}
+.step b {{ display: block; font-size: 38px; font-weight: 700; margin-top: 12px; }}
+.step span {{ display: block; font-size: 27px; color: {MUTED}; margin-top: 10px; line-height: 1.35; }}
+.light .step span {{ color: {MUTED_L}; }}
+.badge {{ display: inline-flex; gap: 14px; align-items: center; margin-top: 60px; font-size: 31px; font-weight: 700;
+  padding: 18px 30px; border-radius: 999px; background: {ORANGE}; color: {DEEP}; }}
+/* Ürün görseli: <div class="shot"><img src="{{asset(...)}}"></div> */
+.shot {{ margin-top: 56px; border-radius: 26px; overflow: hidden; background: {DEEP};
+  box-shadow: 0 30px 70px rgba(6,15,34,.45); border: 1px solid rgba(242,244,247,.14); }}
+.light .shot {{ background: #fff; border-color: {LINE}; box-shadow: 0 24px 60px rgba(11,26,54,.14); }}
+.shot img {{ display: block; width: 100%; height: auto; }}
+.shot.crop img {{ height: 100%; object-fit: cover; }}
 """
 
-BRAND = '<div class="brand"><div class="dot"></div>plato <small>bilişim</small></div>'
+TAGLINE = "BİLİŞİM &amp; DANIŞMANLIK"
+BRAND = f'<div class="brand">{LOGO_SVG}<small>{TAGLINE}</small></div>'
 
 
 def foot(i, n, swipe=True):
