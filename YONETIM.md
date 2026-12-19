@@ -20,12 +20,14 @@ Bu depo, Plato Bilişim Instagram hesabının görsellerini ve yönetim kurallar
 ## Görsel üretimi
 
 - `tools/render.py` HTML şablonlarından 1080×1350 JPEG üretir (`pip install playwright` + `python -m playwright install chromium` gerekirse). Yeni gönderiler `POSTS` sözlüğüne eklenir, mevcut stil korunur.
-- Renkler: lacivert `#0B1F33`, ikinci lacivert `#12304D`, nane `#3DD9B3` (açık zeminde `#1A9E7F`), krem `#F4F1EA`. Yazı tipi Inter / Inter Display.
-- Logo henüz depoda yok; "● plato bilişim" yazısı kullanılır. Site yeni kimliğe geçti (logo: lacivert şeritli daire + turuncu top; platin gri, lacivert, çelik grisi, turuncu vurgu; mermer/çelik 3B görseller). Logo dosyası (`assets/logo.svg`), yazı tipi ve kesin renk kodları kullanıcıdan bekleniyor; gelince renkler, yazı tipi ve `BRAND` buna göre değişir.
+- Marka kimliği (platobilisim.com.tr'nin kodundan, 19 Aralık 2026): lacivert `#0B1A36`, koyu lacivert `#060F22`, çelik grisi `#34425B`, platin gri `#F2F4F7` (zemin), açık gri `#D3D9E1`, turuncu vurgu `#F28500` (koyu `#B85F00`). Yazı tipi **Ysabeau** (Google Fonts, ince ve zarif başlıklar).
+- Logo: `assets/logo.svg` (lacivert, açık zemin), `assets/logo-beyaz.svg` (koyu zemin), `assets/simge.svg` (yalnız simge), `assets/simge-180.png`.
+- `tools/render.py` henüz eski stilde (lacivert `#0B1F33` + nane `#3DD9B3`, Inter, "● plato bilişim" yazısı). Yukarıdaki kimliğe geçirilene kadar mevcut şablonlar kullanılır; geçişte `NAVY`, `MINT`, `CREAM`, `MUTED` ve `BRAND` değişir.
+- Site görselleri: `assets/site/<site>/` (plato, eclipse, primeservice, libraerp, libraik). Ürün gönderilerinde bu görseller ve ekran görüntüleri kullanılabilir. Dosya adları sitedeki adlardır; `-1200`, `-900`, `-dar` vb. aynı görselin küçük sürümleridir. `hero-NN`, `swing-NN`, `terazi-aN` animasyon kareleridir.
 
 ## Reels
 
-- Malzeme: `assets/ekranlar/<ürün>/` altındaki ekran görüntüleri veya ekran kayıtları (örnek veriyle; gerçek müşteri adı veya kişisel veri içermez). Malzeme yoksa Reels hazırlanmaz.
+- Malzeme: `assets/ekranlar/<ürün>/` altındaki ekran görüntüleri ya da `assets/site/<ürün>/` içindeki uygulama ekranları (eclipse `app-*`, libraerp `img_app-*`, libraik `gorsel_puantaj*`, primeservice ekran görselleri) veya ekran kayıtları (örnek veriyle; gerçek müşteri adı veya kişisel veri içermez). Malzeme yoksa Reels hazırlanmaz.
 - 1080×1920 (9:16), 15–30 sn, 4–6 sahne, H.264 MP4, 50 MB altı. Her sahnede ilgili alana yavaş yakınlaşma ve üstte kısa başlık; mesaj sessiz izlenince de anlaşılır. Ayrıca 1080×1920 kapak JPEG'i.
 - Videodan en az 4 kare çıkarılıp bakılmadan yüklenmez.
 - Haftada en fazla bir Reels (Cuma). Paylaşım: Windsor `instagram_create_video_post` (video_url, caption, cover_url).
